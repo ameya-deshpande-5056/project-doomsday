@@ -101,7 +101,7 @@ if(DOOMSDAY_BUILD_TESTS)
   add_test(NAME core COMMAND doomsday-tests)
   add_test(NAME cli COMMAND bash ${CMAKE_CURRENT_SOURCE_DIR}/tests/run_cli_tests.sh
            $<TARGET_FILE:doomsday> ${CMAKE_CURRENT_SOURCE_DIR})
-  set_tests_properties(cli PROPERTIES ENVIRONMENT "DOOMSDAY_TEST_ROOT=${CMAKE_CURRENT_SOURCE_DIR}")
+  set_tests_properties(cli PROPERTIES ENVIRONMENT "DOOMSDAY_TEST_ROOT=${CMAKE_CURRENT_SOURCE_DIR}" SKIP_RETURN_CODE 77)
 endif()
 
 install(TARGETS doomsday RUNTIME DESTINATION bin)

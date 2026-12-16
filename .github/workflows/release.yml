@@ -113,7 +113,7 @@ jobs:
         run: |
           APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           cp "$APK" doomsday-android.apk
-          if ! (apksigner verify -v doomsday-android.apk 2>&1 | grep -q "Verifies"); then
+          apksigner verify -v doomsday-android.apk || { echo "ERROR: APK verification failed."; exit 1; }
             echo "ERROR: APK is not signed with the release key." >&2
             exit 1
           fi
@@ -148,7 +148,6 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_msvc2019_64'
-          modules: 'qtbase'
           setup-python: 'false'
 
       - name: Configure

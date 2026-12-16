@@ -322,6 +322,11 @@ static void test_conversations() {
 }
 
 static void test_registry() {
+    std::string fixture = std::string(DOOMSDAY_SOURCE_DIR) + "/tests/fixtures/SmolLM2-135M-Instruct-Q4_K_M.gguf";
+    if (!file_exists(fixture)) {
+        std::printf("SKIP registry tests: fixture model not found at %s\n", fixture.c_str());
+        return;
+    }
     std::string fixtures = std::string(DOOMSDAY_SOURCE_DIR) + "/tests/fixtures";
     ModelRegistry reg({fixtures, "/tmp/doomsday-definitely-missing-dir"});
     auto models = reg.scan();
@@ -1260,6 +1265,10 @@ static void test_model_capability_storage() {
 
 static void test_context_exhaustion_strategies() {
     std::string model = std::string(DOOMSDAY_SOURCE_DIR) + "/tests/fixtures/SmolLM2-135M-Instruct-Q4_K_M.gguf";
+    if (!file_exists(model)) {
+        std::printf("SKIP context exhaustion tests: fixture model not found at %s\n", model.c_str());
+        return;
+    }
     LlamaEngine engine;
     std::string err;
     LoadOptions opts;
