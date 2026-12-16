@@ -84,6 +84,9 @@ bool install_network_block(std::string* error) {
 }
 
 bool seccomp_filter_active() {
+#if !DD_SECCOMP
+    return false;
+#else
     std::ifstream f("/proc/self/status");
     std::string line;
     while (std::getline(f, line)) {
@@ -93,9 +96,14 @@ bool seccomp_filter_active() {
         }
     }
     return false;
+#endif
 }
 
 bool network_block_selftest(std::string* detail) {
+#if !DD_SECCOMP
+    if (detail) *detail = "network isolation not supported on this platform\n";
+    return false;
+#else
     std::ostringstream d;
     bool ok = true;
 
@@ -132,9 +140,14 @@ bool network_block_selftest(std::string* detail) {
 #else
     return false;
 #endif
+#endif
 }
 
+
 std::vector<std::string> linked_network_libraries() {
+#if !defined(__linux__)
+    return {};
+#else
     static const char* markers[] = {"libcurl", "libssl", "libcrypto", "libnghttp", "libQt6Network",
                                     "libQt5Network", "libsoup", "libneon", "libssh", "libuv"};
     std::set<std::string> all;
@@ -158,6 +171,7 @@ std::vector<std::string> linked_network_libraries() {
         }
     }
     return out;
+#endif
 }
 
 } // namespace dd
