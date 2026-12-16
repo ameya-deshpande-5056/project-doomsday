@@ -27,7 +27,9 @@
 #include <filesystem>
 #include <iostream>
 #include <memory>
+#if !defined(_WIN32)
 #include <unistd.h>
+#endif
 #include <vector>
 
 using namespace dd;

@@ -63,7 +63,9 @@ endif()
 target_include_directories(doomsday_core PUBLIC src/core third_party/llama.cpp/include)
 target_compile_options(doomsday_core PRIVATE $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra>)
 target_link_libraries(doomsday_core PUBLIC llama)
-target_link_libraries(doomsday_core PRIVATE pthread dl m z)
+if(NOT WIN32)
+  target_link_libraries(doomsday_core PRIVATE pthread dl m z)
+endif()
 
 # ---------------------------------------------------------------------------
 # CLI (independent from Qt)

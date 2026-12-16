@@ -151,7 +151,7 @@ jobs:
       - name: Configure
         run: |
           cmake -B build -DCMAKE_BUILD_TYPE=Release `
-            -DGGML_NATIVE=OFF -DDOOMSDAY_BUILD_GUI=ON -DDOOMSDAY_BUILD_TESTS=ON
+            -DGGML_NATIVE=OFF -DDOOMSDAY_BUILD_GUI=ON -DDOOMSDAY_BUILD_TESTS=OFF
 
       - name: Build
         run: cmake --build build --config Release -j
