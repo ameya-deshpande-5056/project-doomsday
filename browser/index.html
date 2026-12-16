@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PROJECT DOOMSDAY - Offline Browser Inference</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>PROJECT DOOMSDAY</h1>
+      <p class="subtitle">Offline browser inference. No CDN, no cloud, no telemetry. All files come from this folder.</p>
+    </div>
+    <span id="net-badge" class="badge">Local files only</span>
+  </header>
+
+  <main>
+    <section class="panel" id="setup-panel">
+      <h2>1. Local model</h2>
+      <p class="hint">
+        Select a GGUF file from this computer. The file is read directly in your browser. It is not uploaded.
+        This page must be served from a local web server (for example <code>python3 serve.py</code>) so that
+        WebAssembly workers and multithreading work.
+      </p>
+      <div class="row">
+        <button id="pick-btn" class="primary">Choose GGUF model file...</button>
+        <input id="file-input" type="file" accept=".gguf,application/octet-stream" hidden>
+        <button id="remembered-btn" class="hidden">Load remembered model</button>
+        <button id="forget-btn" class="hidden">Forget</button>
+      </div>
+      <div class="grid">
+        <label>Context length (n_ctx)
+          <input id="ctx-input" type="number" min="128" max="8192" step="128" value="1024">
+        </label>
+        <label>Threads (0 = browser default)
+          <input id="threads-input" type="number" min="0" max="64" step="1" value="0">
+        </label>
+        <label>Max tokens
+          <input id="max-tokens" type="number" min="1" max="2048" step="1" value="128">
+        </label>
+        <label>Temperature
+          <input id="temperature" type="number" min="0" max="2" step="0.05" value="0.7">
+        </label>
+        <label>Top-K
+          <input id="top-k" type="number" min="0" max="200" step="1" value="40">
+        </label>
+        <label>Top-P
+          <input id="top-p" type="number" min="0" max="1" step="0.01" value="0.95">
+        </label>
+      </div>
+      <div class="row">
+        <label class="check"><input id="use-gpu" type="checkbox"> Use WebGPU when available</label>
+        <button id="unload-btn" disabled>Unload model</button>
+      </div>
+      <p id="model-status" class="status">No model loaded.</p>
+      <details>
+        <summary>Browser capability diagnostics</summary>
+        <ul id="capabilities"></ul>
+        <p class="hint" id="memory-note"></p>
+      </details>
+    </section>
+
+    <section class="panel" id="chat-panel">
+      <h2>2. Chat</h2>
+      <div class="row wrap">
+        <input id="system-prompt" type="text" placeholder="Optional system prompt" value="You are a helpful offline assistant.">
+        <button id="new-chat-btn">New chat</button>
+        <button id="export-chat-btn">Export chat (.md)</button>
+      </div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div class="composer">
+        <textarea id="input" rows="3" placeholder="Select and load a model, then type a message..." disabled></textarea>
+        <button id="send-btn" class="primary" disabled>Send</button>
+      </div>
+      <p id="chat-status" class="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Runs entirely in this browser tab. Browser inference is slower than native inference and is limited by browser memory.
+      See <code>BROWSER.md</code> in the documentation folder for restrictions.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

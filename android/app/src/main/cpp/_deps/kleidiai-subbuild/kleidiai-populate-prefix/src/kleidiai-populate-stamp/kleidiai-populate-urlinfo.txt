@@ -1,0 +1,3 @@
+repository='external project URL'
+module='https://github.com/ARM-software/kleidiai/releases/download/v1.32.0/kleidiai-v1.32.0-src.tar.gz'
+tag='MD5=05f1953428ffe8e8c7f585dc6d508887'

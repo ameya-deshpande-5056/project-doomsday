@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PROJECT DOOMSDAY browser WASM test</title>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'">
+</head>
+<body>
+  <h1>Browser WASM backend test</h1>
+  <pre id="log">starting...</pre>
+  <pre id="result">PENDING</pre>
+  <script type="module" src="wasm-test.js"></script>
+</body>
+</html>

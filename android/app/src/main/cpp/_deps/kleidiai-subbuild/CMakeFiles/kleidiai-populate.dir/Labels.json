@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate-complete.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-build.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-configure.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-download.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-install.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-mkdir.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-patch.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-test.rule"
+		},
+		{
+			"file" : "/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"kleidiai-populate"
+		],
+		"name" : "kleidiai-populate"
+	}
+}

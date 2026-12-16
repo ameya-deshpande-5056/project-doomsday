@@ -1,0 +1,9 @@
+Qt 6 (version 6.4.2 on the development machine) is used by the optional desktop GUI
+(doomsday-gui) and is dynamically linked. Qt is Copyright (C) The Qt Company Ltd. and
+other contributors and is licensed under the GNU Lesser General Public License version 3
+(LGPL-3.0), with alternative commercial/GPL licensing. The LGPL-3.0 text is included in
+this folder as LGPL-3.0.txt. Qt source code is not included in this package because of
+its size; it remains available from the Qt project under its own licenses. Users may
+replace the bundled dynamic Qt libraries with compatible versions.
+
+This project does not modify Qt. The CLI (doomsday) does not use or link Qt.

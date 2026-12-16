@@ -1,0 +1,232 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (e.g. v1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Build Linux binaries
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build g++ qt6-base-dev qt6-base-dev-tools
+
+      - name: Configure
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DGGML_NATIVE=OFF -DDOOMSDAY_BUILD_GUI=ON -DDOOMSDAY_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build -j
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Package Linux
+        run: |
+          mkdir -p dist/linux
+          cp build/doomsday build/doomsday-gui dist/linux/
+          tar -czf doomsday-linux-x86_64.tar.gz -C dist linux
+          sha256sum doomsday-linux-x86_64.tar.gz > doomsday-linux-x86_64.tar.gz.sha256
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            doomsday-linux-x86_64.tar.gz
+            doomsday-linux-x86_64.tar.gz.sha256
+
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install build-tools
+        run: sdkmanager "build-tools;34.0.0" "platforms;android-36"
+
+      - name: Require release keystore secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -e
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "ERROR: missing required secret $v. Configure Android release signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD) so installed APKs stay updatable across releases." >&2
+              exit 1
+            fi
+          done
+          echo "$KEYSTORE_BASE64" | base64 -d > android/release.keystore
+          if [ ! -s android/release.keystore ]; then
+            echo "ERROR: decoded keystore is empty." >&2
+            exit 1
+          fi
+
+      - name: Build release APK
+        working-directory: android
+        env:
+          DOOMSDAY_STORE_FILE: ${{ github.workspace }}/android/release.keystore
+          DOOMSDAY_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          DOOMSDAY_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          DOOMSDAY_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease :app:testDebugUnitTest --offline || ./gradlew :app:assembleRelease :app:testDebugUnitTest
+          ls -la app/build/outputs/apk/release/
+
+      - name: Verify APK is signed
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          cp "$APK" doomsday-android.apk
+          if ! (apksigner verify -v doomsday-android.apk 2>&1 | grep -q "Verifies"); then
+            echo "ERROR: APK is not signed with the release key." >&2
+            exit 1
+          fi
+          sha256sum doomsday-android.apk > doomsday-android.apk.sha256
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: |
+            doomsday-android.apk
+            doomsday-android.apk.sha256
+
+  build-windows:
+    name: Build Windows binaries
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.7'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_msvc2019_64'
+          modules: 'qtbase'
+
+      - name: Configure
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release `
+            -DGGML_NATIVE=OFF -DDOOMSDAY_BUILD_GUI=ON -DDOOMSDAY_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --config Release -j
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package Windows
+        shell: bash
+        run: |
+          mkdir -p dist/windows
+          cp build/Release/doomsday.exe build/Release/doomsday-gui.exe dist/windows/ 2>/dev/null || \
+          cp build/doomsday.exe build/doomsday-gui.exe dist/windows/ 2>/dev/null || true
+          cd dist
+          powershell -Command "Compress-Archive -Path windows -DestinationPath ../doomsday-windows-x86_64.zip"
+          cd ..
+          sha256sum doomsday-windows-x86_64.zip > doomsday-windows-x86_64.zip.sha256
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            doomsday-windows-x86_64.zip
+            doomsday-windows-x86_64.zip.sha256
+
+  build-browser:
+    name: Package browser backend
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Package
+        run: |
+          tar -czf doomsday-browser.tar.gz browser
+          sha256sum doomsday-browser.tar.gz > doomsday-browser.tar.gz.sha256
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser
+          path: |
+            doomsday-browser.tar.gz
+            doomsday-browser.tar.gz.sha256
+
+  release:
+    name: Publish GitHub release
+    needs: [build-linux, build-windows, build-android, build-browser]
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Collect files
+        run: |
+          mkdir -p release
+          find artifacts -type f -exec cp {} release/ \;
+          cd release
+          sha256sum * > SHA256SUMS 2>/dev/null || true
+
+      - name: Determine tag
+        id: tag
+        run: |
+          if [ -n "${{ github.event.inputs.tag }}" ]; then
+            echo "name=${{ github.event.inputs.tag }}" >> $GITHUB_OUTPUT
+          else
+            echo "name=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: PROJECT DOOMSDAY ${{ steps.tag.outputs.name }}
+          draft: false
+          prerelease: false
+          files: release/*
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

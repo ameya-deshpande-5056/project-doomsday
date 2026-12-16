@@ -1,0 +1,14 @@
+# Target labels
+ kleidiai-populate
+# Source files and their labels
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/CMakeFiles/kleidiai-populate-complete.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-build.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-configure.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-download.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-install.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-mkdir.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-patch.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-test.rule
+/media/ameya/Elements/free-ai/free-ai-wrapper/android/app/src/main/cpp/_deps/kleidiai-subbuild/kleidiai-populate-prefix/src/kleidiai-populate-stamp/kleidiai-populate-update.rule

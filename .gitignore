@@ -1,0 +1,17 @@
+# Build output
+build/
+build-*/
+build-ark-tmp/
+
+# Built preservation package (large; regenerate with scripts/build_doomsday.sh)
+DOOMSDAY/
+
+# Keep the test model fixture out of version control (large binary)
+tests/fixtures/*.gguf
+
+# Local experimental WASI output
+wasi-out/
+wasi-sdk*/
+
+# Large test asset (not tracked)
+android/app/src/androidTest/assets/model.gguf

@@ -1,0 +1,84 @@
+{
+  "bomFormat": "PROJECT-DOOMSDAY-SBOM",
+  "specVersion": "1.0",
+  "application": "PROJECT DOOMSDAY",
+  "version": "1.0.0",
+  "generated": "2026-12-15",
+  "components": [
+    {
+      "name": "doomsday",
+      "version": "1.0.0",
+      "type": "application",
+      "license": "MIT",
+      "source": "this repository",
+      "files": ["src/core", "src/cli", "src/gui", "browser/index.html", "browser/app.js", "browser/style.css", "browser/serve.py"]
+    },
+    {
+      "name": "llama.cpp",
+      "version": "commit 557d16642f31c0de2a1781b6b5a2d9ab403e83c3",
+      "type": "library",
+      "license": "MIT",
+      "source": "https://github.com/ggml-org/llama.cpp",
+      "preserved": "third_party/llama.cpp; DOOMSDAY/inference/llama.cpp/source/llama.cpp-557d16642f31.tar.gz",
+      "patches": []
+    },
+    {
+      "name": "@wllama/wllama",
+      "version": "4.0.0",
+      "type": "library",
+      "license": "MIT",
+      "source": "https://registry.npmjs.org/@wllama/wllama/-/wllama-4.0.0.tgz",
+      "preserved": "third_party/wllama/4.0.0; DOOMSDAY/inference/wasm/source/wllama-4.0.0-npm-package.tar.gz",
+      "artifacts": [
+        {"file": "browser/vendor/wllama/index.js", "sha256": "062c3fbaa266dea3ee991c699c176c21cf22e7199b0cac6481182b8708fc703b"},
+        {"file": "browser/vendor/wllama/wasm/wllama.wasm", "sha256": "b012436a101ede8c877f2d26644c3181429d4fb8da4fd90c356110d86bfd74a6", "bytes": 10838652}
+      ]
+    },
+    {
+      "name": "Qt 6 (Widgets, Concurrent, Gui, Core, DBus)",
+      "version": "6.4.2",
+      "type": "library",
+      "license": "LGPL-3.0",
+      "source": "system distribution packages (linuxmint/ubuntu)",
+      "usage": "GUI only; dynamically linked; not used by the CLI",
+      "preserved": "dynamic libraries and plugins may be bundled in DOOMSDAY/application/linux/lib and plugins; Qt source not bundled"
+    },
+    {
+      "name": "system C/C++ runtime",
+      "version": "glibc 2.39, libstdc++ 13.3.0 (build host)",
+      "type": "platform",
+      "license": "LGPL-2.1+/GPL-3.0-with-GCC-exception/MIT-style",
+      "usage": "required by native binaries; provided by the target OS"
+    },
+    {
+      "name": "Python 3",
+      "version": "3.x standard library",
+      "type": "tool",
+      "license": "PSF-2.0",
+      "usage": "local browser server (serve.py); optional integrity checker fallback; test runner"
+    },
+    {
+      "name": "CMake / Ninja / GCC",
+      "version": "3.28.3 / system / 13.3.0",
+      "type": "build-tool",
+      "license": "BSD-3-Clause / Apache-2.0 / GPL-3.0-with-runtime-exception",
+      "usage": "build time only"
+    },
+    {
+      "name": "wasi-sdk / Wasmtime",
+      "version": "35.0 / 48.0.11 (candidates; see docs/wasi-feasibility.md)",
+      "type": "build-tool/runtime-optional",
+      "license": "Apache-2.0 with LLVM exception",
+      "usage": "experimental WASI backend only"
+    },
+    {
+      "name": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "version": "test fixture only",
+      "type": "test-data",
+      "license": "Apache-2.0 (upstream model card)",
+      "source": "https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF",
+      "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+      "usage": "automated tests only; not part of the preservation package"
+    }
+  ]
+}
