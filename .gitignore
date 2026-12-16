@@ -15,3 +15,7 @@ wasi-sdk*/
 
 # Large test asset (not tracked)
 android/app/src/androidTest/assets/model.gguf
+
+# Android signing keys (not tracked)
+doomsday-release.jks
+doomsday-release.jks.b64
