@@ -114,10 +114,7 @@ jobs:
           APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           cp "$APK" doomsday-android.apk
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | head -1)
-          "$APKSIGNER" verify -v doomsday-android.apk || { echo "ERROR: APK verification failed."; exit 1; }
-            echo "ERROR: APK is not signed with the release key." >&2
-            exit 1
-          fi
+          "$APKSIGNER" verify -v doomsday-android.apk
           sha256sum doomsday-android.apk > doomsday-android.apk.sha256
 
       - name: Upload artifact
