@@ -39,11 +39,18 @@ std::string app_version_string() {
 }
 
 std::string executable_dir() {
+#if defined(_WIN32)
+    char buf[4096];
+    DWORD n = GetModuleFileNameA(nullptr, buf, sizeof(buf));
+    if (n == 0 || n >= sizeof(buf)) return ".";
+    return path_dirname(buf);
+#else
     char buf[4096];
     ssize_t n = ::readlink("/proc/self/exe", buf, sizeof(buf) - 1);
     if (n <= 0) return ".";
     buf[n] = '\0';
     return path_dirname(buf);
+#endif
 }
 
 Json diagnostics_json(const Config& cfg) {
