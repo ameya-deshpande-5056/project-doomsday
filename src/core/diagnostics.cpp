@@ -8,8 +8,12 @@
 #include <cstdio>
 #include <fstream>
 #include <sstream>
+#if defined(_WIN32)
+#include <windows.h>
+#else
 #include <sys/utsname.h>
 #include <unistd.h>
+#endif
 
 namespace dd {
 
@@ -55,12 +59,17 @@ Json diagnostics_json(const Config& cfg) {
 #endif
 
     Json sys = Json::object();
+#if !defined(_WIN32)
     struct utsname u{};
     if (uname(&u) == 0) {
         sys["sysname"] = u.sysname;
         sys["release"] = u.release;
         sys["machine"] = u.machine;
     }
+#else
+    sys["sysname"] = "Windows";
+    sys["machine"] = "x86_64";
+#endif
     sys["os"] = read_os_name();
     sys["cpu_threads"] = hardware_threads();
     MemoryInfo mem = system_memory();

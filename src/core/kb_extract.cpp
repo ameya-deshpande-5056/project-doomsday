@@ -2,7 +2,12 @@
 #include "json.hpp"
 #include "util.hpp"
 
+#if __has_include(<zlib.h>)
 #include <zlib.h>
+#define DD_HAVE_ZLIB 1
+#else
+#define DD_HAVE_ZLIB 0
+#endif
 
 #include <algorithm>
 #include <cctype>
@@ -292,6 +297,9 @@ std::string parse_meta_simple(const std::string& md, const std::string& key) {
 }
 
 bool inflate_zip_data(const std::string& in, std::string& out) {
+#if !DD_HAVE_ZLIB
+    (void)in; (void)out; return false;
+#else
     z_stream zs{};
     if (inflateInit2(&zs, -MAX_WBITS) != Z_OK) return false;
     zs.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(in.data()));
@@ -309,9 +317,13 @@ bool inflate_zip_data(const std::string& in, std::string& out) {
     }
     inflateEnd(&zs);
     return rc == Z_STREAM_END;
+#endif
 }
 
 bool inflate_zlib_data(const std::string& in, std::string& out) {
+#if !DD_HAVE_ZLIB
+    (void)in; (void)out; return false;
+#else
     z_stream zs{};
     if (inflateInit(&zs) != Z_OK) return false;
     zs.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(in.data()));
@@ -329,6 +341,7 @@ bool inflate_zlib_data(const std::string& in, std::string& out) {
     }
     inflateEnd(&zs);
     return rc == Z_STREAM_END;
+#endif
 }
 
 struct ZipEntry {
