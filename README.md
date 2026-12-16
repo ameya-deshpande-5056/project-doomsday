@@ -53,6 +53,12 @@ python3 browser/serve.py --port 8765
 # open http://127.0.0.1:8765/ in Chrome/Firefox
 ```
 
+Linux (Debian/Ubuntu) build prerequisites:
+
+```bash
+sudo apt-get install -y cmake ninja-build g++ qt6-base-dev qt6-base-dev-tools libgl-dev
+```
+
 Build and test:
 
 ```bash
