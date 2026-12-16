@@ -29,6 +29,8 @@
 #include <memory>
 #if !defined(_WIN32)
 #include <unistd.h>
+#else
+#include <io.h>
 #endif
 #include <vector>
 
@@ -921,7 +923,11 @@ int cmd_chat(const Config& cfg, const GlobalOpts& g, const std::vector<std::stri
     }
 
     std::string context_strategy = rf.has_context_strategy ? rf.context_strategy : cfg.context_strategy;
+#if defined(_WIN32)
+    bool tty = _isatty(_fileno(stdin)) != 0;
+#else
     bool tty = ::isatty(STDIN_FILENO) != 0;
+#endif
     std::fprintf(stderr, "PROJECT DOOMSDAY chat | model: %s | context: %u | conversation: %s | context strategy: %s\n",
                  entry.filename.c_str(), engine.n_ctx(), conv.id.c_str(), context_strategy.c_str());
     std::fprintf(stderr, "Type /help for commands. End with /exit or Ctrl+D.\n");
