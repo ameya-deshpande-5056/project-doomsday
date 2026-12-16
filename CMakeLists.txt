@@ -54,7 +54,12 @@ add_library(doomsday_core STATIC
   src/core/kb_rag.cpp
   src/core/kb_acquire.cpp
 )
-target_link_libraries(doomsday_core PUBLIC sqlite3)
+if(WIN32)
+  target_sources(doomsday_core PRIVATE third_party/sqlite/sqlite-amalgamation-3450100/sqlite3.c)
+  target_include_directories(doomsday_core PUBLIC third_party/sqlite/sqlite-amalgamation-3450100)
+else()
+  target_link_libraries(doomsday_core PUBLIC sqlite3)
+endif()
 target_include_directories(doomsday_core PUBLIC src/core third_party/llama.cpp/include)
 target_compile_options(doomsday_core PRIVATE $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra>)
 target_link_libraries(doomsday_core PUBLIC llama)

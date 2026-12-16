@@ -10,17 +10,21 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <fcntl.h>
 #include <filesystem>
 #include <map>
-#include <poll.h>
 #include <set>
 #include <sstream>
+#if !defined(_WIN32)
+#include <fcntl.h>
+#include <poll.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#endif
 
 namespace fs = std::filesystem;
+
+#if !defined(_WIN32)
 
 namespace dd {
 
@@ -967,3 +971,26 @@ Json AcquireReport::to_json() const {
 }
 
 } // namespace dd
+
+#else // _WIN32: stubs
+
+namespace dd {
+
+HttpResult kb_http_get(const std::string&, int, int) { HttpResult r; r.error = "knowledge acquisition is not supported on Windows in this build"; return r; }
+AcquireResult kb_acquire_url(KnowledgeStore&, const std::string&, const CrawlOptions&, const Embedder*, const KbConfig&) { AcquireResult r; r.error = "not supported on Windows"; return r; }
+AcquireResult kb_acquire_feed(KnowledgeStore&, const std::string&, const CrawlOptions&, const Embedder*, const KbConfig&) { AcquireResult r; r.error = "not supported on Windows"; return r; }
+AcquireResult kb_acquire_sitemap(KnowledgeStore&, const std::string&, const CrawlOptions&, const Embedder*, const KbConfig&) { AcquireResult r; r.error = "not supported on Windows"; return r; }
+AcquireResult kb_crawl_site(KnowledgeStore&, const std::string&, const CrawlOptions&, const Embedder*, const KbConfig&) { AcquireResult r; r.error = "not supported on Windows"; return r; }
+AcquireResult kb_acquire_repo(KnowledgeStore&, const std::string&, const CrawlOptions&, const Embedder*, const KbConfig&) { AcquireResult r; r.error = "not supported on Windows"; return r; }
+AcquireReport kb_import_url_list(KnowledgeStore&, const std::string&, const CrawlOptions&, const Embedder*, const KbConfig&) { AcquireReport r; r.failed = 1; r.messages.push_back("not supported on Windows"); return r; }
+AcquireReport kb_sync_sources(KnowledgeStore&, const std::string&, const Embedder*, const KbConfig&, std::string* err) { if (err) *err = "not supported on Windows"; AcquireReport r; r.failed = 1; return r; }
+bool kb_search_provider(const std::string&, const KbConfig&, std::vector<std::string>&, std::string* err) { if (err) *err = "not supported on Windows"; return false; }
+bool kb_network_acquisition_blocked(std::string* err) { if (err) *err = "not supported on Windows"; return true; }
+std::string kb_url_host(const std::string& u) { (void)u; return ""; }
+std::string kb_normalize_url(const std::string& u) { return u; }
+std::vector<std::string> kb_parse_feed_links(const std::string&, const std::string&) { return {}; }
+std::vector<std::string> kb_parse_sitemap_links(const std::string&, const std::string&) { return {}; }
+
+} // namespace dd
+
+#endif // _WIN32
