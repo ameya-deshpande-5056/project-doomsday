@@ -14,6 +14,10 @@ option(DOOMSDAY_BUILD_TESTS "Build automated tests" ON)
 # ---------------------------------------------------------------------------
 # Pinned llama.cpp (vendored source snapshot in third_party/llama.cpp)
 # ---------------------------------------------------------------------------
+if(MSVC)
+  add_compile_options(/Zc:char8_t-)
+endif()
+
 set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)

@@ -113,7 +113,8 @@ jobs:
         run: |
           APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           cp "$APK" doomsday-android.apk
-          apksigner verify -v doomsday-android.apk || { echo "ERROR: APK verification failed."; exit 1; }
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | head -1)
+          "$APKSIGNER" verify -v doomsday-android.apk || { echo "ERROR: APK verification failed."; exit 1; }
             echo "ERROR: APK is not signed with the release key." >&2
             exit 1
           fi
